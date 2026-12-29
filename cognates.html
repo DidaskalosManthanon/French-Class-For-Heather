@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Day-One French Starter Pack — Cognates & Faux Amis | Didaskalos Manthanon</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    h1, h2, h3 { font-family: 'Playfair Display', serif; }
+    .card { transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease; }
+    .card:hover { transform: translateY(-2px); }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+  <header class="bg-slate-900 text-white border-b-4 border-amber-500 sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <div class="text-xs uppercase tracking-widest text-amber-400 font-semibold">Didaskalos Manthanon • Day-One Starter Pack</div>
+        <h1 class="text-xl md:text-2xl font-bold mt-0.5">50 Flashcards: True Cognates & False Cognates</h1>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="flipAllBtn" onclick="toggleFlipAll()" class="bg-slate-800 hover:bg-slate-700 text-slate-100 text-sm font-medium px-3.5 py-2 rounded-lg border border-slate-700 cursor-pointer">
+          Flip All
+        </button>
+        <button id="langBtn" onclick="toggleLang()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-semibold px-4 py-2 rounded-lg cursor-pointer">
+          EN / FR
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 py-8 space-y-6">
+    <!-- Controls -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-4 md:p-6 shadow-sm flex flex-wrap items-center justify-between gap-4">
+      <div class="flex flex-wrap gap-2" id="tabs">
+        <button data-tab="all" onclick="setTab('all')" class="tab-btn bg-slate-900 text-white px-4 py-2 rounded-lg text-sm font-semibold cursor-pointer">All (50)</button>
+        <button data-tab="true" onclick="setTab('true')" class="tab-btn bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-lg text-sm font-semibold cursor-pointer">True Cognates (25)</button>
+        <button data-tab="false" onclick="setTab('false')" class="tab-btn bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-lg text-sm font-semibold cursor-pointer">False Cognates / Faux Amis (25)</button>
+      </div>
+
+      <div class="flex items-center gap-3 flex-1 min-w-[240px] max-w-md">
+        <input id="searchInput" oninput="renderCards()" type="text" placeholder="Search word, trap, or example..." class="w-full border border-slate-300 rounded-lg px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400" />
+        <span id="countLabel" class="text-xs font-semibold text-slate-500 whitespace-nowrap">50 cards</span>
+      </div>
+    </section>
+
+    <!-- Cards Grid -->
+    <section id="cardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></section>
+  </main>
+
+  <footer class="bg-slate-900 text-slate-400 text-center py-6 mt-12 text-sm">
+    Didaskalos Manthanon — Tailored Travel French Starter Deck (25 True Cognates + 25 False Cognates)
+  </footer>
+
+  <script>
+    const CARDS = [
+      // 25 TRUE COGNATES
+      { type: "true", fr: "restaurant", en: "restaurant", hint: "Same word", exFr: "On réserve une table dans ce restaurant près du port.", exEn: "We're booking a table at this restaurant near the harbor." },
+      { type: "true", fr: "direction", en: "direction", hint: "Same spelling", exFr: "Excusez-moi, quelle direction pour aller au centre ?", exEn: "Excuse me, which direction to go to the center?" },
+      { type: "true", fr: "transport", en: "transport", hint: "Same spelling", exFr: "Les transports en commun sont très pratiques à Paris.", exEn: "Public transport is very convenient in Paris." },
+      { type: "true", fr: "toilettes", en: "toilets / restroom", hint: "Easy plural", exFr: "Où sont les toilettes, s'il vous plaît ?", exEn: "Where are the restrooms, please?" },
+      { type: "true", fr: "automobile", en: "automobile", hint: "Same spelling", exFr: "Nous avons loué une petite automobile pour la semaine.", exEn: "We rented a small automobile for the week." },
+      { type: "true", fr: "véhicule", en: "vehicle", hint: "Accent shift", exFr: "Ce véhicule électrique est très silencieux en ville.", exEn: "This electric vehicle is very quiet in the city." },
+      { type: "true", fr: "table", en: "table", hint: "Same spelling", exFr: "Une table pour deux personnes, s'il vous plaît.", exEn: "A table for two people, please." },
+      { type: "true", fr: "office du tourisme", en: "tourist office", hint: "Literal match", exFr: "On peut demander un plan à l'office du tourisme.", exEn: "We can ask for a map at the tourist office." },
+      { type: "true", fr: "port", en: "port / harbor", hint: "Same word", exFr: "Le ferry quitte le port à huit heures précises.", exEn: "The ferry leaves the port at eight o'clock sharp." },
+      { type: "true", fr: "aéroport", en: "airport", hint: "Accent on é", exFr: "Le taxi nous dépose devant l'aéroport international.", exEn: "The taxi drops us off in front of the international airport." },
+      { type: "true", fr: "train", en: "train", hint: "Nasal vowel", exFr: "Notre train part du quai numéro quatre.", exEn: "Our train leaves from platform number four." },
+      { type: "true", fr: "ticket", en: "ticket (small pass)", hint: "Metro / entry", exFr: "Gardez votre ticket de métro jusqu'à la sortie.", exEn: "Keep your metro ticket until the exit." },
+      { type: "true", fr: "alimentation", en: "food / groceries", hint: "Formal/store", exFr: "J'achète de l'eau et des fruits à l'alimentation générale.", exEn: "I'm buying water and fruit at the corner grocery store." },
+      { type: "true", fr: "sofa", en: "sofa", hint: "Same spelling", exFr: "On peut se reposer cinq minutes sur le sofa.", exEn: "We can rest for five minutes on the sofa." },
+      { type: "true", fr: "hôtel", en: "hotel", hint: "Silent h", exFr: "Notre hôtel se trouve à dix minutes de la gare.", exEn: "Our hotel is ten minutes from the station." },
+      { type: "true", fr: "taxi", en: "taxi", hint: "Same spelling", exFr: "Pouvez-vous appeler un taxi pour demain matin ?", exEn: "Can you call a taxi for tomorrow morning?" },
+      { type: "true", fr: "musée", en: "museum", hint: "Easy noun", exFr: "Ce musée est gratuit le premier dimanche du mois.", exEn: "This museum is free on the first Sunday of the month." },
+      { type: "true", fr: "café", en: "café / coffee", hint: "Double meaning", exFr: "Deux cafés crème sur la terrasse, s'il vous plaît.", exEn: "Two coffees with milk on the terrace, please." },
+      { type: "true", fr: "menu", en: "menu", hint: "Same spelling", exFr: "Avez-vous un menu en français et en anglais ?", exEn: "Do you have a menu in French and English?" },
+      { type: "true", fr: "passeport", en: "passport", hint: "Pronounce -t", exFr: "J'ai gardé mon passeport dans le coffre de la chambre.", exEn: "I kept my passport in the room safe." },
+      { type: "true", fr: "balcon", en: "balcony", hint: "Easy noun", exFr: "La chambre a un petit balcon avec vue sur la rue.", exEn: "The room has a small balcony overlooking the street." },
+      { type: "true", fr: "jardin", en: "garden", hint: "Nasal -in", exFr: "Nous allons marcher dans le jardin botanique.", exEn: "We're going to walk in the botanical garden." },
+      { type: "true", fr: "pharmacien", en: "pharmacist", hint: "Travel essential", exFr: "Le pharmacien nous a conseillé une crème solaire.", exEn: "The pharmacist recommended a sunscreen for us." },
+      { type: "true", fr: "bagage", en: "luggage / baggage", hint: "Usually plural", exFr: "Où est la consigne pour laisser nos bagages ?", exEn: "Where is the luggage storage to leave our bags?" },
+      { type: "true", fr: "station", en: "station", hint: "Same spelling", exFr: "C'est la prochaine station avant le marché.", exEn: "It's the next stop before the market." },
+
+      // 25 FALSE COGNATES (FAUX AMIS)
+      { type: "false", fr: "hasard", en: "chance / coincidence", hint: "NOT 'hazard'", exFr: "On s'est croisés par hasard dans une boulangerie.", exEn: "We bumped into each other by chance in a bakery." },
+      { type: "false", fr: "chance", en: "luck", hint: "NOT 'chance' (odds)", exFr: "Bonne chance pour votre voyage en train !", exEn: "Good luck with your train trip!" },
+      { type: "false", fr: "librairie", en: "bookshop", hint: "NOT 'library'", exFr: "J'ai acheté un guide de voyage dans cette librairie.", exEn: "I bought a travel guide in that bookshop." },
+      { type: "false", fr: "bibliothèque", en: "library", hint: "NOT 'bibliotheque' myth", exFr: "La bibliothèque municipale ouvre à neuf heures.", exEn: "The municipal library opens at nine o'clock." },
+      { type: "false", fr: "actuellement", en: "currently / right now", hint: "NOT 'actually'", exFr: "Actuellement, le train a dix minutes de retard.", exEn: "Currently, the train is ten minutes late." },
+      { type: "false", fr: "en réalité / vraiment", en: "actually", hint: "NOT 'eventually'", exFr: "En réalité, ce restaurant est ouvert le lundi.", exEn: "Actually, this restaurant is open on Mondays." },
+      { type: "false", fr: "éventuellement", en: "possibly / if need be", hint: "NOT 'eventually'", exFr: "On peut éventuellement prendre le bus suivant.", exEn: "We could possibly take the next bus." },
+      { type: "false", fr: "journée", en: "daytime / whole day", hint: "NOT 'journey'", exFr: "On a passé une superbe journée à Lyon.", exEn: "We spent a wonderful day in Lyon." },
+      { type: "false", fr: "voyage", en: "trip / journey", hint: "NOT 'voyage' (sea only)", exFr: "Bon voyage et profitez bien de la France !", exEn: "Have a good trip and enjoy France!" },
+      { type: "false", fr: "rester", en: "to stay", hint: "NOT 'to rest'", exFr: "Nous allons rester trois nuits à Bordeaux.", exEn: "We're going to stay three nights in Bordeaux." },
+      { type: "false", fr: "se reposer", en: "to rest", hint: "NOT 'repose'", exFr: "Je veux me reposer un peu avant le dîner.", exEn: "I want to rest a bit before dinner." },
+      { type: "false", fr: "assister à", en: "to attend", hint: "NOT 'to assist'", exFr: "Nous allons assister à un concert ce soir.", exEn: "We're going to attend a concert tonight." },
+      { type: "false", fr: "aider", en: "to help / assist", hint: "Everyday verb", exFr: "Pouvez-vous nous aider avec nos valises ?", exEn: "Can you help us with our suitcases?" },
+      { type: "false", fr: "location", en: "rental", hint: "NOT 'location' (place)", exFr: "Le bureau de location de voitures est fermé.", exEn: "The car rental desk is closed." },
+      { type: "false", fr: "emplacement / lieu", en: "location / spot", hint: "Geographic spot", exFr: "C'est un emplacement idéal pour voir le coucher du soleil.", exEn: "It's an ideal spot to watch the sunset." },
+      { type: "false", fr: "préservatif", en: "condom", hint: "NOT 'preservative'", exFr: "Les conservateurs alimentaires sont indiqués sur l'étiquette.", exEn: "Food preservatives are listed on the label." },
+      { type: "false", fr: "conservateur", en: "preservative / conservative", hint: "Food context", exFr: "Cette confiture est sans conservateur.", exEn: "This jam has no preservatives." },
+      { type: "false", fr: "car", en: "because / coach bus", hint: "NOT 'car'", exFr: "On prend le car pour aller jusqu'au village.", exEn: "We're taking the coach bus to get to the village." },
+      { type: "false", fr: "avertissement", en: "warning", hint: "NOT 'advertisement'", exFr: "Lisez bien l'avertissement avant de signer.", exEn: "Read the warning carefully before signing." },
+      { type: "false", fr: "publicité", en: "advertisement / ad", hint: "Marketing / TV", exFr: "J'ai vu une publicité pour ce musée à la gare.", exEn: "I saw an ad for this museum at the station." },
+      { type: "false", fr: "monnaie", en: "change / currency", hint: "NOT 'money' (general)", exFr: "Vous avez de la monnaie pour le distributeur ?", exEn: "Do you have change for the vending machine?" },
+      { type: "false", fr: "blessé", en: "injured", hint: "NOT 'blessed'", exFr: "Heureusement, personne n'a été blessé.", exEn: "Fortunately, nobody was injured." },
+      { type: "false", fr: "sympathique", en: "nice / friendly", hint: "NOT 'sympathetic'", exFr: "Notre hôte est vraiment très sympathique.", exEn: "Our host is really very friendly." },
+      { type: "false", fr: "attendre", en: "to wait for", hint: "NOT 'to attend'", exFr: "On va attendre le prochain train sur le quai.", exEn: "We're going to wait for the next train on the platform." },
+      { type: "false", fr: "prétentieux", en: "arrogant / snobby", hint: "NOT 'pretentious' (only)", exFr: "Ne soyez pas prétentieux avec le serveur.", exEn: "Don't be arrogant with the waiter." }
+    ];
+
+    let activeTab = "all";
+    let uiEn = true;
+    let flipAll = false;
+    const flipped = new Set();
+
+    function setTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        const isActive = btn.dataset.tab === tab;
+        btn.className = isActive
+          ? "tab-btn bg-slate-900 text-white px-4 py-2 rounded-lg text-sm font-semibold cursor-pointer"
+          : "tab-btn bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-lg text-sm font-semibold cursor-pointer";
+      });
+      renderCards();
+    }
+
+    function toggleLang() {
+      uiEn = !uiEn;
+      document.getElementById("searchInput").placeholder = uiEn
+        ? "Search word, trap, or example..."
+        : "Rechercher un mot, un piège ou un exemple...";
+      renderCards();
+    }
+
+    function toggleFlipAll() {
+      flipAll = !flipAll;
+      flipped.clear();
+      if (flipAll) CARDS.forEach((_, i) => flipped.add(i));
+      document.getElementById("flipAllBtn").textContent = flipAll ? "Reset All" : "Flip All";
+      renderCards();
+    }
+
+    function toggleCard(idx, e) {
+      if (e.target.closest(".speak-btn")) return;
+      if (flipped.has(idx)) flipped.delete(idx);
+      else flipped.add(idx);
+      renderCards();
+    }
+
+    function speakFrench(text) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "fr-FR";
+      utter.rate = 0.95;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function renderCards() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const filtered = CARDS
+        .map((c, idx) => ({ ...c, idx }))
+        .filter(c => activeTab === "all" || c.type === activeTab)
+        .filter(c => !q || [c.fr, c.en, c.hint, c.exFr, c.exEn].some(v => v.toLowerCase().includes(q)));
+
+      document.getElementById("countLabel").textContent = `${filtered.length} ${uiEn ? "cards" : "cartes"}`;
+
+      const grid = document.getElementById("cardsGrid");
+      grid.innerHTML = filtered.map(c => {
+        const isFlipped = flipped.has(c.idx);
+        const isTrue = c.type === "true";
+        const badge = isTrue
+          ? `<span class="text-[11px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">True Cognate</span>`
+          : `<span class="text-[11px] font-bold uppercase px-2 py-0.5 rounded-full bg-rose-100 text-rose-800">Faux Ami</span>`;
+
+        return `
+          <div onclick="toggleCard(${c.idx}, event)" class="card cursor-pointer rounded-2xl border ${isTrue ? 'border-slate-200 hover:border-emerald-400' : 'border-rose-200 hover:border-rose-400'} ${isFlipped ? 'bg-amber-50/70' : 'bg-white'} p-5 shadow-sm flex flex-col justify-between min-h-[195px]">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                ${badge}
+                <button onclick="speakFrench('${c.exFr.replace(/'/g, "\\'")}')" class="speak-btn text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 px-2.5 py-1 rounded-md cursor-pointer" title="Listen in French">🔊 FR</button>
+              </div>
+              <h3 class="text-xl font-bold text-slate-900">${c.fr}</h3>
+              <p class="text-sm font-medium text-blue-700 mt-0.5">${c.en}</p>
+              <p class="text-xs text-slate-500 mt-1">${c.hint}</p>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-slate-100 text-xs">
+              ${isFlipped ? `
+                <p class="text-slate-900 font-medium">« ${c.exFr} »</p>
+                <p class="text-slate-600 italic mt-1">${c.exEn}</p>
+              ` : `
+                <span class="text-slate-400 font-medium">${uiEn ? "Tap card for example sentence" : "Cliquer pour voir la phrase d'exemple"}</span>
+              `}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    renderCards();
+  </script>
+</body>
+</html>

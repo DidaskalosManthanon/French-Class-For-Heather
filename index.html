@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sample French Lesson: Noël en France | Didaskalos Manthanon</title>
+  <title>Didaskalos Manthanon — French Starter Hub</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,8 +11,6 @@
   <style>
     body { font-family: 'Inter', sans-serif; }
     h1, h2, h3 { font-family: 'Playfair Display', serif; }
-    .card-flip { transition: transform 0.2s ease, box-shadow 0.2s ease; }
-    .card-flip:hover { transform: translateY(-2px); }
     .lang-en { display: none; }
     body.en-mode .lang-fr { display: none; }
     body.en-mode .lang-en { display: inline; }
@@ -20,304 +18,120 @@
     body.en-mode div.lang-fr, body.en-mode p.lang-fr { display: none; }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased">
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
 
   <!-- Header -->
-  <header class="bg-slate-900 text-white border-b-4 border-amber-500 sticky top-0 z-50">
-    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
+  <header class="bg-slate-900 text-white border-b-4 border-amber-500">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
       <div>
-        <div class="text-xs uppercase tracking-widest text-amber-400 font-semibold">Didaskalos Manthanon — Sample Lesson</div>
-        <h1 class="text-xl md:text-2xl font-bold mt-0.5">
-          <span class="lang-fr">Noël en France : traditions, repas et vocabulaire</span>
-          <span class="lang-en">Christmas in France: Traditions, Food & Vocabulary</span>
-        </h1>
+        <div class="text-xs uppercase tracking-widest text-amber-400 font-semibold">Didaskalos Manthanon</div>
+        <p class="text-sm text-slate-300">
+          <span class="lang-fr">Portail de démarrage — Espace individuel</span>
+          <span class="lang-en">Starter Hub — Individual Space</span>
+        </p>
       </div>
-      <div class="flex items-center gap-3">
-        <button id="langToggle" onclick="toggleLanguage()" class="bg-amber-500 hover:bg-amber-400 text-slate-900 font-semibold text-sm px-4 py-2 rounded-full transition cursor-pointer">
-          Switch to English / Français
-        </button>
-      </div>
+      <button id="langBtn" onclick="toggleLang()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm px-4 py-2 rounded-full transition cursor-pointer">
+        EN / FR
+      </button>
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto px-4 py-8 space-y-12">
-
-    <!-- Section 1: Video -->
-    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8">
-      <div class="mb-4">
-        <span class="inline-block bg-blue-100 text-blue-800 text-xs font-semibold px-3 py-1 rounded-full mb-2">
-          <span class="lang-fr">Niveau B1–C1 • Compréhension orale</span>
-          <span class="lang-en">Level B1–C1 • Listening Practice</span>
-        </span>
-        <h2 class="text-2xl font-bold text-slate-900">
-          <span class="lang-fr">1. Regardez la vidéo</span>
-          <span class="lang-en">1. Watch the Video</span>
-        </h2>
-        <p class="text-slate-600 mt-1 lang-fr">
-          Vidéo de la chaîne <strong>French with Nina</strong> (publiée le 23 décembre 2026) sur la manière dont on célèbre Noël en France.
-        </p>
-        <p class="text-slate-600 mt-1 lang-en">
-          Video from the YouTube channel <strong>French with Nina</strong> (published December 23, 2026) exploring how Christmas is celebrated in France.
-        </p>
-      </div>
-      <div class="aspect-video w-full rounded-xl overflow-hidden shadow-md bg-black">
-        <iframe class="w-full h-full" src="https://www.youtube.com/embed/Ur_P1RIPzbY" title="Que fait-on à Noël en France ? - French with Nina" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-      </div>
+  <!-- Main -->
+  <main class="max-w-5xl mx-auto px-4 py-12 flex-1 w-full space-y-10">
+    <section class="text-center max-w-2xl mx-auto space-y-3">
+      <span class="inline-block bg-amber-100 text-amber-900 text-xs font-semibold px-3 py-1 rounded-full">
+        <span class="lang-fr">Sans pression • À votre rythme</span>
+        <span class="lang-en">Zero Pressure • At Your Own Pace</span>
+      </span>
+      <h1 class="text-3xl md:text-4xl font-bold text-slate-900">
+        <span class="lang-fr">Bienvenue dans votre espace de français</span>
+        <span class="lang-en">Welcome to Your French Starter Space</span>
+      </h1>
+      <p class="text-slate-600 lang-fr">
+        Commencez par les mots que vous connaissez déjà et les pièges à éviter, puis explorez la leçon culturelle sur Noël.
+      </p>
+      <p class="text-slate-600 lang-en">
+        Start with words you already recognize and traps to avoid, then explore the Christmas culture lesson.
+      </p>
     </section>
 
-    <!-- Section 2: 20-Question Quiz (moved right below the video) -->
-    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8">
-      <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- Card 1: Cognates -->
+      <a href="cognates.html" class="group bg-white rounded-2xl border border-slate-200 hover:border-amber-400 p-7 shadow-sm hover:shadow-md transition flex flex-col justify-between">
         <div>
-          <h2 class="text-2xl font-bold text-slate-900">
-            <span class="lang-fr">2. Quiz de compréhension (20 questions)</span>
-            <span class="lang-en">2. Comprehension Quiz (20 Questions)</span>
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-3xl">🃏</span>
+            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">
+              Day-One Deck
+            </span>
+          </div>
+          <h2 class="text-2xl font-bold text-slate-900 group-hover:text-amber-700 transition">
+            <span class="lang-fr">Cognates & Faux Amis (50 cartes)</span>
+            <span class="lang-en">Cognates & False Cognates (50 Cards)</span>
           </h2>
-          <p class="text-slate-600 mt-1 lang-fr">Testez votre compréhension par catégorie. Une explication s'affiche après chaque réponse.</p>
-          <p class="text-slate-600 mt-1 lang-en">Test your understanding by category. An explanation appears after each answer.</p>
+          <p class="text-slate-600 mt-2 text-sm lang-fr">
+            25 mots transparents pour gagner confiance immédiatement et 25 faux amis (<em>chance/hasard</em>, <em>bibliothèque/librairie</em>) avec exemples.
+          </p>
+          <p class="text-slate-600 mt-2 text-sm lang-en">
+            25 true cognates for instant confidence and 25 false cognates (<em>chance/hasard</em>, <em>bibliothèque/librairie</em>) with example sentences.
+          </p>
         </div>
-        <div class="bg-slate-100 border border-slate-200 px-4 py-2 rounded-xl text-sm font-semibold">
-          Score : <span id="scoreValue" class="text-blue-700">0</span> / 20
+        <div class="mt-6 text-sm font-semibold text-blue-700 group-hover:translate-x-1 transition-transform">
+          <span class="lang-fr">Ouvrir les flashcards →</span>
+          <span class="lang-en">Open flashcards →</span>
         </div>
-      </div>
+      </a>
 
-      <!-- Category Filters -->
-      <div class="flex flex-wrap gap-2 mb-6" id="categoryFilters">
-        <button onclick="filterQuiz('All')" class="filter-btn bg-slate-900 text-white px-3 py-1.5 rounded-lg text-sm font-medium cursor-pointer">All (20)</button>
-        <button onclick="filterQuiz('Dates & Décorations')" class="filter-btn bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg text-sm font-medium cursor-pointer">Dates & Décorations (5)</button>
-        <button onclick="filterQuiz('Repas de Noël')" class="filter-btn bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg text-sm font-medium cursor-pointer">Repas de Noël (5)</button>
-        <button onclick="filterQuiz('Cadeaux & Traditions')" class="filter-btn bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg text-sm font-medium cursor-pointer">Cadeaux & Traditions (5)</button>
-        <button onclick="filterQuiz('Vocabulaire & Expressions')" class="filter-btn bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg text-sm font-medium cursor-pointer">Vocabulaire & Expressions (5)</button>
-      </div>
-
-      <div id="quizContainer" class="space-y-6"></div>
-    </section>
-
-    <!-- Section 3: 12 Expressions (4x3 Grid) -->
-    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8">
-      <div class="mb-6">
-        <h2 class="text-2xl font-bold text-slate-900">
-          <span class="lang-fr">3. Les 12 mots et expressions essentiels</span>
-          <span class="lang-en">3. 12 Essential Words & Expressions</span>
-        </h2>
-        <p class="text-slate-600 mt-1 lang-fr">Cliquez sur une carte pour révéler sa définition, son exemple tiré de la vidéo et sa traduction.</p>
-        <p class="text-slate-600 mt-1 lang-en">Click any card to reveal its meaning, video context example, and translation.</p>
-      </div>
-      <div id="vocabGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
-    </section>
-
-    <!-- Section 4: Bilingual Dialogue with dedicated translation toggle -->
-    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8">
-      <div class="flex flex-wrap items-start justify-between gap-4 mb-6">
+      <!-- Card 2: Noël Lesson -->
+      <a href="noel.html" class="group bg-white rounded-2xl border border-slate-200 hover:border-amber-400 p-7 shadow-sm hover:shadow-md transition flex flex-col justify-between">
         <div>
-          <h2 class="text-2xl font-bold text-slate-900">
-            <span class="lang-fr">4. Dialogue pratique : préparer son voyage en décembre</span>
-            <span class="lang-en">4. Practice Dialogue: Planning a December Trip</span>
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-3xl">🎄</span>
+            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-blue-100 text-blue-800">
+              Lesson 01 • B1–C1
+            </span>
+          </div>
+          <h2 class="text-2xl font-bold text-slate-900 group-hover:text-amber-700 transition">
+            <span class="lang-fr">Noël en France : traditions & quiz</span>
+            <span class="lang-en">Christmas in France: Traditions & Quiz</span>
           </h2>
-          <p class="text-slate-600 mt-1 lang-fr">Un échange réaliste entre Heather, Shauna et un hôte français à Toulouse.</p>
-          <p class="text-slate-600 mt-1 lang-en">A realistic conversation between Heather, Shauna, and a French host in Toulouse.</p>
+          <p class="text-slate-600 mt-2 text-sm lang-fr">
+            Vidéo de <em>French with Nina</em>, QCM de 20 questions avec explications sous la vidéo, 12 expressions et dialogue avec traduction à la demande.
+          </p>
+          <p class="text-slate-600 mt-2 text-sm lang-en">
+            <em>French with Nina</em> video, 20-question quiz with explanations right below, 12 expressions, and dialogue with toggleable translation.
+          </p>
         </div>
-        <button id="dialogueTransBtn" onclick="toggleDialogueTranslation()" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm px-4 py-2 rounded-lg transition cursor-pointer shadow-sm">
-          🇬🇧 Afficher la traduction anglaise
-        </button>
-      </div>
-      <div id="dialogueContainer" class="space-y-4"></div>
+        <div class="mt-6 text-sm font-semibold text-blue-700 group-hover:translate-x-1 transition-transform">
+          <span class="lang-fr">Commencer la leçon →</span>
+          <span class="lang-en">Start lesson →</span>
+        </div>
+      </a>
     </section>
 
+    <!-- Telegram / Custom updates note -->
+    <section class="bg-amber-50/80 border border-amber-200 rounded-2xl p-6 text-sm text-slate-700">
+      <div class="font-semibold text-slate-900 mb-1">
+        <span class="lang-fr">Mises à jour sur mesure</span>
+        <span class="lang-en">Custom Daily Updates</span>
+      </div>
+      <p class="lang-fr">
+        Envoyez vos phrases ou questions en anglais via le bot Telegram : j'ajoute de nouvelles cartes, des explications et l'audio dans votre espace (jusqu'à ~30 nouvelles phrases par semaine).
+      </p>
+      <p class="lang-en">
+        Send phrases or questions in English via the Telegram bot: I add new cards, explanations, and audio to your space (up to ~30 new phrases per week).
+      </p>
+    </section>
   </main>
 
-  <footer class="bg-slate-900 text-slate-400 text-center py-6 mt-12 text-sm">
-    © 2026 Didaskalos Manthanon — Laurent Garnier • Sample lesson based on <em>French with Nina</em>.
+  <footer class="bg-slate-900 text-slate-400 text-center py-5 text-sm">
+    © 2026 Didaskalos Manthanon — Laurent Garnier
   </footer>
 
   <script>
-    let isEnglish = false;
-    let showDialogueEn = false;
-
-    function toggleLanguage() {
-      isEnglish = !isEnglish;
-      document.body.classList.toggle('en-mode', isEnglish);
-      renderVocab();
-      updateDialogueButton();
+    function toggleLang() {
+      document.body.classList.toggle('en-mode');
     }
-
-    function toggleDialogueTranslation() {
-      showDialogueEn = !showDialogueEn;
-      updateDialogueButton();
-      renderDialogue();
-    }
-
-    function updateDialogueButton() {
-      const btn = document.getElementById('dialogueTransBtn');
-      if (showDialogueEn) {
-        btn.textContent = isEnglish ? "Hide English translation" : "Masquer la traduction anglaise";
-        btn.className = "bg-slate-700 hover:bg-slate-800 text-white font-semibold text-sm px-4 py-2 rounded-lg transition cursor-pointer shadow-sm";
-      } else {
-        btn.textContent = isEnglish ? "🇬🇧 Show English translation" : "🇬🇧 Afficher la traduction anglaise";
-        btn.className = "bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm px-4 py-2 rounded-lg transition cursor-pointer shadow-sm";
-      }
-    }
-
-    const vocabItems = [
-      { emoji: "📅", term: "Un jour férié", en: "A public holiday", defFr: "Jour où la plupart des gens ne travaillent pas et où les commerces sont fermés.", defEn: "A day when most people do not work and shops are closed.", ex: "Le 25 décembre est un jour férié en France." },
-      { emoji: "🕯️", term: "Le réveillon de Noël", en: "Christmas Eve dinner / celebration", defFr: "La soirée du 24 décembre, veille de Noël, passée en famille autour d'un bon repas.", defEn: "The evening of December 24th, spent with family over a festive meal.", ex: "Les festivités commencent le 24 au soir avec le réveillon." },
-      { emoji: "🗓️", term: "La première quinzaine", en: "The first two weeks (fortnight)", defFr: "Les quinze premiers jours (environ deux semaines) d'un mois.", defEn: "The first half (two weeks) of a month.", ex: "On décore le sapin dans la première quinzaine de décembre." },
-      { emoji: "⭐", term: "Une crèche de Noël", en: "A nativity scene", defFr: "Petite mise en scène représentant la naissance de Jésus.", defEn: "A small display depicting the birth of Jesus.", ex: "Certaines familles installent une crèche sous le sapin." },
-      { emoji: "🍽️", term: "Un repas copieux", en: "A hearty / generous meal", defFr: "Un repas très abondant où il y a beaucoup de choses à manger.", defEn: "A very generous meal with lots of food.", ex: "Le repas de Noël en France est souvent copieux." },
-      { emoji: "🦆", term: "Le foie gras", en: "Foie gras (luxury duck/goose liver pâté)", defFr: "Spécialité française préparée à partir de foie de canard ou d'oie.", defEn: "A French delicacy made from duck or goose liver—never just call it 'pâté'!", ex: "En entrée, beaucoup de familles mangent du foie gras." },
-      { emoji: "🦪", term: "Des huîtres", en: "Oysters", defFr: "Fruits de mer mangés crus avec du citron pendant les fêtes.", defEn: "Seafood typically eaten raw with lemon during the holidays.", ex: "On mange des huîtres crues avec du citron." },
-      { emoji: "🍗", term: "La volaille", en: "Poultry", defFr: "Catégorie de viandes regroupant le poulet, la dinde ou le chapon.", defEn: "Meat category covering chicken, turkey, or capon.", ex: "Pour le plat principal, on prépare souvent de la volaille." },
-      { emoji: "🍰", term: "La bûche de Noël", en: "Yule log cake", defFr: "Gâteau long roulé avec de la crème, en forme de bout de bois.", defEn: "A traditional rolled log-shaped Christmas cake.", ex: "Pour le dessert, il ne faut pas oublier la bûche de Noël." },
-      { emoji: "😒", term: "Ne pas raffoler de...", en: "To not be crazy about...", defFr: "Ne pas être particulièrement fan de quelque chose.", defEn: "To not be especially fond of something.", ex: "Personnellement, je ne raffole pas des bûches de Noël." },
-      { emoji: "🎟️", term: "Un tirage au sort", en: "A random draw (Secret Santa)", defFr: "Système où l'on tire un nom au hasard pour savoir à qui offrir un cadeau.", defEn: "Drawing names at random so everyone gives and receives one gift.", ex: "Dans les grandes familles, on fait parfois un tirage au sort." },
-      { emoji: "🎒", term: "La hotte du Père Noël", en: "Santa's sack / basket", defFr: "Le grand sac rempli de cadeaux que porte le Père Noël.", defEn: "The large sack filled with presents carried by Santa Claus.", ex: "Sa grande hotte est remplie de cadeaux pour les enfants." }
-    ];
-
-    const flippedCards = new Set();
-
-    function renderVocab() {
-      const grid = document.getElementById('vocabGrid');
-      grid.innerHTML = vocabItems.map((item, idx) => {
-        const isFlipped = flippedCards.has(idx);
-        return `
-          <div onclick="toggleCard(${idx})" class="card-flip cursor-pointer rounded-xl border ${isFlipped ? 'border-amber-400 bg-amber-50' : 'border-slate-200 bg-slate-50 hover:border-blue-300'} p-4 flex flex-col justify-between min-h-[150px]">
-            <div>
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-2xl">${item.emoji}</span>
-                <span class="text-[11px] font-semibold uppercase tracking-wide text-slate-400">${isFlipped ? (isEnglish ? 'Definition' : 'Définition') : (isEnglish ? 'Tap to flip' : 'Cliquer')}</span>
-              </div>
-              <h3 class="font-bold text-slate-900 text-base">${item.term}</h3>
-              ${isFlipped ? `
-                <p class="text-xs font-semibold text-blue-700 mt-1">${item.en}</p>
-                <p class="text-xs text-slate-700 mt-2">${isEnglish ? item.defEn : item.defFr}</p>
-                <p class="text-xs italic text-slate-500 mt-2 border-l-2 border-amber-400 pl-2">"${item.ex}"</p>
-              ` : `
-                <p class="text-xs text-slate-500 mt-2">${isEnglish ? 'Click to see translation & example' : 'Cliquez pour voir le sens et un exemple'}</p>
-              `}
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function toggleCard(idx) {
-      if (flippedCards.has(idx)) flippedCards.delete(idx);
-      else flippedCards.add(idx);
-      renderVocab();
-    }
-
-    // 20 questions with balanced answer indices (0,1,2,3 each 5 times) + explanation
-    const quizData = [
-      // Dates & Décorations (5)
-      { cat: "Dates & Décorations", q: "Quel jour est officiellement un jour férié en France ?", options: ["Le 25 décembre", "Le 24 décembre", "Le 23 décembre", "Le 26 décembre"], ans: 0, exp: "Le jour de Noël (25 décembre) est férié en France : la plupart des commerces sont fermés et les gens ne travaillent pas." },
-      { cat: "Dates & Décorations", q: "Comment appelle-t-on le soir du 24 décembre en France ?", options: ["La quinzaine", "Le réveillon de Noël", "Le déjeuner de Noël", "La crèche"], ans: 1, exp: "Les festivités commencent le 24 au soir, la veille de Noël, qu'on appelle « le réveillon de Noël »." },
-      { cat: "Dates & Décorations", q: "Quand est-ce que les familles françaises décorent généralement le sapin ?", options: ["En novembre", "Le 24 décembre", "Dans la première quinzaine de décembre", "Le 1er janvier"], ans: 2, exp: "Nina explique qu'on prépare et décore le sapin dès les deux premières semaines (la première quinzaine) de décembre." },
-      { cat: "Dates & Décorations", q: "Que représente une crèche de Noël ?", options: ["Un marché de Noël", "Le traîneau du Père Noël", "La place du Capitole", "La naissance de Jésus"], ans: 3, exp: "La crèche de Noël est une petite mise en scène chrétienne qui représente la naissance de Jésus." },
-      { cat: "Dates & Décorations", q: "À partir de quelle heure fait-il nuit en France en hiver, permettant de voir les illuminations ?", options: ["Vers 17h30 – 18h", "Vers 21h", "Vers 15h", "Vers 22h30"], ans: 0, exp: "En hiver, la nuit tombe tôt en France (vers 17h30-18h), ce qui permet de profiter des illuminations dès la fin d'après-midi." },
-
-      // Repas de Noël (5)
-      { cat: "Repas de Noël", q: "Que ne faut-il surtout pas dire à un Français en mangeant du foie gras ?", options: ["C'est très bon !", "Il est bon ce pâté !", "C'est une spécialité !", "Merci pour l'entrée !"], ans: 1, exp: "Le foie gras est un produit de luxe : l'appeler simplement « pâté » pourrait contrarier un Français." },
-      { cat: "Repas de Noël", q: "Comment mange-t-on généralement les huîtres à Noël en France ?", options: ["Cuites au four", "En soupe", "Crues avec du citron", "Avec de la crème"], ans: 2, exp: "Nina précise qu'en France, beaucoup de familles mangent des huîtres crues avec un filet de citron." },
-      { cat: "Repas de Noël", q: "Quelle est la forme traditionnelle d'une bûche de Noël ?", options: ["Ronde", "Carrée", "En étoile", "Un long gâteau qui ressemble à un bout de bois"], ans: 3, exp: "Une « bûche » est à l'origine un morceau de bois ; le dessert reprend cette forme allongée de gâteau roulé à la crème." },
-      { cat: "Repas de Noël", q: "Quelle spécialité de l'Aveyron Nina adore-t-elle manger au marché de Noël de Toulouse ?", options: ["L'aligot (purée au fromage)", "La dinde", "Le chapon", "Les crevettes"], ans: 0, exp: "L'aligot est une spécialité de l'Aveyron faite de purée de pommes de terre mélangée avec du fromage." },
-      { cat: "Repas de Noël", q: "Quel plat Nina aime-t-elle particulièrement manger chez elle pour Noël ?", options: ["Des huîtres", "Du magret de canard", "De la bûche au chocolat", "De la dinde"], ans: 1, exp: "Chez Nina, on mange souvent des crevettes (gambas) et du magret de canard accompagné de pommes de terre." },
-
-      // Cadeaux & Traditions (5)
-      { cat: "Cadeaux & Traditions", q: "Selon la tradition, où le Père Noël dépose-t-il les cadeaux ?", options: ["Sur la table", "Devant la porte", "Au pied du sapin", "Dans le salon"], ans: 2, exp: "Le Père Noël passe pendant la nuit du 24 au 25 décembre et dépose les cadeaux au pied du sapin." },
-      { cat: "Cadeaux & Traditions", q: "Qui sont les premiers à recevoir des cadeaux dans les familles françaises ?", options: ["Les grands-parents", "Les parents", "Les cousins", "Les enfants"], ans: 3, exp: "Lorsqu'il y a des enfants dans la famille, on leur donne la priorité pour les cadeaux." },
-      { cat: "Cadeaux & Traditions", q: "Sur quelle place principale se tient le grand marché de Noël de Toulouse ?", options: ["La place du Capitole", "La place de la Concorde", "La place Bellecour", "La place de la Bourse"], ans: 0, exp: "À Toulouse, ville d'où vient Nina, le marché de Noël s'installe tout le mois de décembre sur la place du Capitole." },
-      { cat: "Cadeaux & Traditions", q: "Que font certaines grandes familles pour éviter d'acheter des cadeaux à tout le monde ?", options: ["Elles n'offrent rien", "Elles font un tirage au sort", "Elles achètent seulement des cartes", "Elles fêtent Noël en janvier"], ans: 1, exp: "Avec un tirage au sort, chaque personne tire un seul nom et offre un cadeau à ce membre de la famille." },
-      { cat: "Cadeaux & Traditions", q: "Avec qui le Père Noël prépare-t-il les cadeaux au pôle Nord ?", options: ["Des marchands", "Des cousins", "Des lutins", "Des reines"], ans: 2, exp: "Selon la légende, il prépare les cadeaux au pôle Nord avec ses petits lutins avant de partir en traîneau tiré par des rennes." },
-
-      // Vocabulaire & Expressions (5)
-      { cat: "Vocabulaire & Expressions", q: "Que signifie un « repas copieux » ?", options: ["Un repas rapide", "Un repas sucré", "Un repas léger", "Un repas avec beaucoup de choses à manger"], ans: 3, exp: "« Copieux » signifie abondant, généreux : il y a beaucoup de plats et de nourriture." },
-      { cat: "Vocabulaire & Expressions", q: "Que veut dire « je ne raffole pas des bûches de Noël » ?", options: ["Je ne suis pas fan", "J'en mange tous les jours", "J'adore ça", "Je les prépare moi-même"], ans: 0, exp: "Ne pas raffoler de quelque chose signifie ne pas en être très fan, même si l'on peut en manger sans plus." },
-      { cat: "Vocabulaire & Expressions", q: "Qu'est-ce que « la volaille » ?", options: ["Des fruits de mer", "Des viandes comme le poulet, la dinde ou le chapon", "Des desserts", "Des fromages"], ans: 1, exp: "Le terme « volaille » regroupe les oiseaux d'élevage consommés en viande (poulet, dinde, chapon) qu'on trouve souvent au même rayon au supermarché." },
-      { cat: "Vocabulaire & Expressions", q: "Qu'est-ce que « la hotte » du Père Noël ?", options: ["Son bonnet rouge", "Son traîneau", "Son grand sac rempli de cadeaux", "Sa barbe blanche"], ans: 2, exp: "La hotte est le grand sac (ou panier) que le Père Noël porte sur le dos et qui est rempli de cadeaux." },
-      { cat: "Vocabulaire & Expressions", q: "Quel adjectif décrit un enfant qui doit recevoir des cadeaux du Père Noël ?", options: ["Fatigué", "Gourmand", "Copieux", "Sage"], ans: 3, exp: "En France, les parents disent souvent aux enfants : « Attention, si tu n'es pas sage, le Père Noël ne va pas passer ! »" }
-    ];
-
-    let activeCategory = 'All';
-    const userAnswers = {};
-
-    function filterQuiz(cat) {
-      activeCategory = cat;
-      document.querySelectorAll('.filter-btn').forEach(btn => {
-        if (btn.textContent.startsWith(cat)) {
-          btn.className = "filter-btn bg-slate-900 text-white px-3 py-1.5 rounded-lg text-sm font-medium cursor-pointer";
-        } else {
-          btn.className = "filter-btn bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg text-sm font-medium cursor-pointer";
-        }
-      });
-      renderQuiz();
-    }
-
-    function selectOption(qIdx, optIdx) {
-      if (userAnswers[qIdx] !== undefined) return;
-      userAnswers[qIdx] = optIdx;
-      const score = Object.keys(userAnswers).reduce((acc, k) => acc + (userAnswers[k] === quizData[k].ans ? 1 : 0), 0);
-      document.getElementById('scoreValue').textContent = score;
-      renderQuiz();
-    }
-
-    function renderQuiz() {
-      const container = document.getElementById('quizContainer');
-      const items = quizData.map((q, idx) => ({ ...q, idx })).filter(q => activeCategory === 'All' || q.cat === activeCategory);
-      container.innerHTML = items.map(q => {
-        const picked = userAnswers[q.idx];
-        const isCorrect = picked === q.ans;
-        return `
-          <div class="border border-slate-200 rounded-xl p-5 bg-slate-50/50">
-            <div class="text-xs font-semibold uppercase tracking-wider text-blue-600 mb-1">${q.cat}</div>
-            <h3 class="font-semibold text-slate-900 text-base mb-3">${q.idx + 1}. ${q.q}</h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-              ${q.options.map((opt, oIdx) => {
-                let cls = "bg-white border-slate-200 hover:border-blue-400 text-slate-700";
-                if (picked !== undefined) {
-                  if (oIdx === q.ans) cls = "bg-emerald-50 border-emerald-500 text-emerald-900 font-semibold";
-                  else if (oIdx === picked) cls = "bg-rose-50 border-rose-400 text-rose-800";
-                  else cls = "bg-white border-slate-200 text-slate-400 opacity-75";
-                }
-                return `
-                  <button onclick="selectOption(${q.idx}, ${oIdx})" class="text-left border rounded-lg px-4 py-2.5 text-sm transition cursor-pointer ${cls}">
-                    ${opt}
-                  </button>
-                `;
-              }).join('')}
-            </div>
-            ${picked !== undefined ? `
-              <div class="mt-3 p-3 rounded-lg text-sm border ${isCorrect ? 'bg-emerald-50/80 border-emerald-200 text-emerald-900' : 'bg-amber-50 border-amber-200 text-amber-900'}">
-                <span class="font-bold">${isCorrect ? '✓ Bonne réponse !' : '✗ Pas tout à fait.'}</span>
-                ${q.exp}
-              </div>
-            ` : ''}
-          </div>
-        `;
-      }).join('');
-    }
-
-    const dialogue = [
-      { speaker: "Hôte (Toulouse)", fr: "Bonjour Heather, bonjour Shauna ! Bienvenues à Toulouse. Vous êtes allées voir les illuminations de Noël sur la place du Capitole ?", en: "Hello Heather, hello Shauna! Welcome to Toulouse. Have you been to see the Christmas lights at Place du Capitole yet?" },
-      { speaker: "Heather", fr: "Pas encore ! Mais comme il fait nuit vers 17h30, nous voulons y aller ce soir pour voir le marché de Noël.", en: "Not yet! Since it gets dark around 5:30 PM, we want to go tonight to see the Christmas market." },
-      { speaker: "Shauna", fr: "Et j'ai très envie de goûter l'aligot ! On m'a dit que c'est une spécialité de la région avec des pommes de terre et du fromage.", en: "And I really want to try aligot! I heard it's a regional specialty made with potatoes and cheese." },
-      { speaker: "Hôte (Toulouse)", fr: "Vous avez raison, c'est délicieux ! Et attention : pour le réveillon, si on vous sert du foie gras, ne dites surtout pas « Il est bon ce pâté » !", en: "You're right, it's delicious! And watch out: for Christmas Eve dinner, if you're served foie gras, definitely don't say 'This pâté is good'!" },
-      { speaker: "Heather", fr: "Haha, promis ! Et pour le dessert, on va goûter une bûche de Noël.", en: "Haha, promised! And for dessert, we're going to try a Yule log cake." }
-    ];
-
-    function renderDialogue() {
-      const container = document.getElementById('dialogueContainer');
-      container.innerHTML = dialogue.map(line => `
-        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
-          <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">${line.speaker}</div>
-          <p class="text-slate-900 font-medium">${line.fr}</p>
-          ${showDialogueEn ? `<p class="text-blue-700 text-sm italic mt-1.5 pt-1.5 border-t border-slate-200">${line.en}</p>` : ''}
-        </div>
-      `).join('');
-    }
-
-    renderVocab();
-    renderQuiz();
-    renderDialogue();
   </script>
 </body>
 </html>
